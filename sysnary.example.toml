@@ -1,0 +1,35 @@
+# Sysnary configuration
+# Search order: --config <path>, ./sysnary.toml, /etc/sysnary/config.toml
+
+interval_secs = 30          # sampling interval for `watch` and `daemon`
+
+[thresholds]
+cpu_percent  = 90.0         # overall CPU usage
+mem_percent  = 90.0         # RAM usage
+swap_percent = 80.0
+disk_percent = 90.0         # per mount point
+load_per_core = 2.0         # 1-min load average divided by core count
+
+[alerts]
+cooldown_secs = 1800        # re-send the same alert at most every 30 min
+consecutive   = 3           # breaches in a row before alerting (avoids spikes)
+
+# Slack / Discord / generic webhook (payload has both "text" and "content")
+# webhook_url = "https://hooks.slack.com/services/XXX/YYY/ZZZ"
+
+# Telegram
+# telegram_bot_token = "123456:ABC-DEF"
+# telegram_chat_id   = "123456789"
+
+# Service checks -------------------------------------------------------------
+[[services]]
+type = "tcp"
+name = "ssh"
+host = "127.0.0.1"
+port = 22
+
+# [[services]]
+# type = "http"
+# name = "website"
+# url = "https://example.com/health"
+# expect_status = 200       # optional; default is any 2xx/3xx
